@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Setter Calendars · Grassfed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #177851;
+      --green-dark: #0f3a29;
+      --green-deep: #126442;
+      --green-soft: #e6f1eb;
+      --green-mid: #1a5a50;
+      --cream: #f6f5f1;
+      --ink: #0f1a14;
+      --muted: #56625b;
+      --line: #dce1d9;
+      --white: #ffffff;
+      --overflow-bg: #f1f3ee;
+      --overflow-border: #b8bdb5;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Manrope, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 24px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      font-size: 13px;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .banner {
+      background: var(--green-dark);
+      color: #f6f5f1;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 0 0 28px;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .banner strong {
+      font-weight: 800;
+    }
+
+    section {
+      margin-bottom: 36px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .cal {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--line);
+      min-width: 0;
+    }
+
+    .cal.priority {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px var(--green-soft);
+    }
+
+    .cal.overflow {
+      background: var(--overflow-bg);
+      border-color: var(--overflow-border);
+    }
+
+    .cal-label {
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cal.priority .cal-label {
+      background: var(--green-soft);
+      border-bottom-color: #c5ddd0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .priority .eyebrow {
+      color: var(--green-deep);
+    }
+
+    .overflow .eyebrow {
+      color: var(--muted);
+    }
+
+    .cal-label h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .cal-label .event {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .overflow-note {
+      margin: 8px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #3d4a44;
+      line-height: 1.4;
+    }
+
+    .embed {
+      min-width: 320px;
+      height: 750px;
+    }
+
+    @media (max-width: 900px) {
+      .row { grid-template-columns: 1fr; }
+      h1 { font-size: 24px; }
+      .embed { height: 720px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Grassfed</div>
+      <h1>Setter booking calendars</h1>
+    </header>
+
+    <div class="banner">
+      <strong>Colin or Matthew first.</strong>
+      Only use the two calendars below to stack a second booking on a time that is already taken on both Colin and Matthew.
+    </div>
+
+    <section>
+      <div class="section-head">
+        <h2>Book here first</h2>
+        <p>Priority calendars — always start with Colin or Matthew.</p>
+      </div>
+      <div class="row">
+        <article class="cal priority">
+          <div class="cal-label">
+            <span class="eyebrow">Priority · Book here first</span>
+            <h3>Colin</h3>
+            <p class="event">Grassfed | Farm, Just-Listed, Just Closed</p>
+          </div>
+          <div class="calendly-inline-widget embed" data-url="https://calendly.com/colin-grsfd/demo-grassfed?hide_gdpr_banner=1" style="min-width:320px;height:750px;"></div>
+        </article>
+        <article class="cal priority">
+          <div class="cal-label">
+            <span class="eyebrow">Priority · Book here first</span>
+            <h3>Matthew</h3>
+            <p class="event">Grassfed | Farm, Just-Listed, Just Closed</p>
+          </div>
+          <div class="calendly-inline-widget embed" data-url="https://calendly.com/matthew-grsfd-jtqn/demo-grassfed?hide_gdpr_banner=1" style="min-width:320px;height:750px;"></div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Stack only</h2>
+        <p>Overflow calendars — do not book these on an open Colin or Matthew slot.</p>
+      </div>
+      <div class="row">
+        <article class="cal overflow">
+          <div class="cal-label">
+            <span class="eyebrow">Stack only · Calendar 3 (Triple)</span>
+            <h3>Overflow — Triple</h3>
+            <p class="event">Grassfed | Just Listed/Sold Cold Email</p>
+            <p class="overflow-note">Use only when the time is already booked on BOTH Colin and Matthew.</p>
+          </div>
+          <div class="calendly-inline-widget embed" data-url="https://calendly.com/admin-grassfed/grassfed-just-listed-sold-cold-email?hide_gdpr_banner=1" style="min-width:320px;height:750px;"></div>
+        </article>
+        <article class="cal overflow">
+          <div class="cal-label">
+            <span class="eyebrow">Stack only · Calendar 4 (Quadruple)</span>
+            <h3>Overflow — Quadruple</h3>
+            <p class="event">Grassfed Cold Email: Just Listed/Sold/Closed</p>
+            <p class="overflow-note">Use only when the time is already booked on BOTH Colin and Matthew.</p>
+          </div>
+          <div class="calendly-inline-widget embed" data-url="https://calendly.com/colin-grassfed/grassfed-cold-email-just-listed-sold-closed?hide_gdpr_banner=1" style="min-width:320px;height:750px;"></div>
+        </article>
+      </div>
+    </section>
+  </div>
+  <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+</body>
+</html>
