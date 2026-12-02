@@ -9,4 +9,6 @@ Four always-visible Calendly booking calendars on one page for setters.
 
 On laptops (1280px and up) the calendars sit in one row of narrow columns so Calendly uses its compact month layout. Mid-width screens get a 2x2 grid; phones get a single column.
 
-Live: https://bigscho.github.io/grassfed-setter-calendars/
+Live: https://book.grsfd.ai
+
+Also at: https://bigscho.github.io/grassfed-setter-calendars/
