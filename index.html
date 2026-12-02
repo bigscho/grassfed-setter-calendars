@@ -6,7 +6,7 @@
   <title>Setter Calendars · Grassfed</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
   <style>
     :root {
@@ -14,7 +14,6 @@
       --green-dark: #0f3a29;
       --green-deep: #126442;
       --green-soft: #e6f1eb;
-      --green-mid: #1a5a50;
       --cream: #f6f5f1;
       --ink: #0f1a14;
       --muted: #56625b;
@@ -29,6 +28,7 @@
     html, body {
       margin: 0;
       padding: 0;
+      height: 100%;
       background: var(--cream);
       color: var(--ink);
       font-family: Manrope, system-ui, -apple-system, sans-serif;
@@ -38,227 +38,395 @@
       min-height: 100vh;
     }
 
-    .wrap {
-      max-width: 1320px;
+    .page {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 20px 18px;
+      gap: 12px;
+      overflow: hidden;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 24px 20px 48px;
     }
 
     header {
       display: flex;
-      flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 8px 24px;
-      margin-bottom: 16px;
+      gap: 12px;
+      flex: 0 0 auto;
     }
 
     .brand {
       font-weight: 800;
       letter-spacing: 0.12em;
-      font-size: 13px;
+      font-size: 12px;
       text-transform: uppercase;
       color: var(--green);
     }
 
     h1 {
       margin: 0;
-      font-size: 28px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
     .banner {
+      flex: 0 0 auto;
       background: var(--green-dark);
-      color: #f6f5f1;
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin: 0 0 28px;
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1.45;
-    }
-
-    .banner strong {
-      font-weight: 800;
-    }
-
-    section {
-      margin-bottom: 36px;
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 8px 14px;
-      margin-bottom: 14px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .section-head p {
-      margin: 0;
-      color: var(--muted);
+      color: var(--cream);
+      border-radius: 10px;
+      padding: 10px 16px;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
+      line-height: 1.35;
     }
 
-    .row {
+    .banner strong { font-weight: 800; }
+
+    .grid {
+      flex: 1 1 auto;
+      min-height: 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
     }
 
-    .cal {
-      background: var(--white);
+    .card {
+      appearance: none;
+      -webkit-appearance: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 6px;
+      width: 100%;
+      margin: 0;
+      padding: 18px 20px;
+      text-align: left;
+      cursor: pointer;
       border-radius: 14px;
-      overflow: hidden;
+      background: var(--white);
       border: 2px solid var(--line);
+      color: inherit;
+      font: inherit;
       min-width: 0;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
-    .cal.priority {
+    .card:hover { transform: translateY(-1px); }
+    .card:focus { outline: none; }
+    .card:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--green); }
+
+    .card.p1 {
+      background: var(--green-soft);
       border-color: var(--green);
-      box-shadow: 0 0 0 3px var(--green-soft);
+      border-width: 3px;
+      box-shadow: 0 0 0 3px rgba(23, 120, 81, 0.12);
     }
 
-    .cal.overflow {
+    .card.p2 {
+      border-color: var(--green);
+      background: var(--white);
+    }
+
+    .card.stack {
       background: var(--overflow-bg);
       border-color: var(--overflow-border);
     }
 
-    .cal-label {
-      padding: 14px 16px 12px;
-      border-bottom: 1px solid var(--line);
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .cal.priority .cal-label {
-      background: var(--green-soft);
-      border-bottom-color: #c5ddd0;
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 800;
+      flex: 0 0 auto;
     }
 
-    .eyebrow {
-      display: inline-block;
+    .p1 .num { background: var(--green); color: #fff; }
+    .p2 .num { background: var(--green-deep); color: #fff; }
+    .stack .num { background: #c5cbc4; color: #2d3833; }
+
+    .badge {
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 4px;
     }
 
-    .priority .eyebrow {
+    .p1 .badge, .p2 .badge { color: var(--green-deep); }
+    .stack .badge { color: var(--muted); }
+
+    .card h2 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .rule {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .hint {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--green-deep);
     }
 
-    .overflow .eyebrow {
-      color: var(--muted);
+    .stack .hint { color: #6a756f; }
+
+    /* Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 26, 20, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20;
     }
 
-    .cal-label h3 {
+    .overlay.open { display: flex; }
+
+    body.modal-open { overflow: hidden; }
+
+    .modal {
+      width: min(1100px, calc(100vw - 32px));
+      height: calc(100vh - 32px);
+      height: calc(100dvh - 32px);
+      max-height: 900px;
+      background: var(--white);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(15, 26, 20, 0.25);
+    }
+
+    .modal-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px 10px 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--cream);
+    }
+
+    .modal-bar h2 {
       margin: 0;
-      font-size: 20px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
-    .cal-label .event {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .overflow-note {
-      margin: 8px 0 0;
-      font-size: 13px;
+    .modal-bar p {
+      margin: 2px 0 0;
+      font-size: 12px;
       font-weight: 600;
-      color: #3d4a44;
-      line-height: 1.4;
+      color: var(--muted);
     }
 
-    .embed {
-      min-width: 320px;
-      height: 750px;
+    .close {
+      appearance: none;
+      border: 0;
+      background: #e8ece7;
+      color: var(--ink);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      font-weight: 600;
+      flex: 0 0 auto;
     }
 
-    @media (max-width: 900px) {
-      .row { grid-template-columns: 1fr; }
-      h1 { font-size: 24px; }
-      .embed { height: 720px; }
+    .close:hover { background: #dce1d9; }
+    .close:focus-visible { outline: 3px solid var(--green); }
+
+    #calendly-embed {
+      flex: 1 1 auto;
+      min-height: 0;
+      height: 100%;
+    }
+
+    #calendly-embed .calendly-inline-widget,
+    #calendly-embed iframe {
+      height: 100% !important;
+      min-width: 0 !important;
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+        padding: 14px;
+        gap: 10px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+      }
+      .card { padding: 16px; }
+      .card h2 { font-size: 22px; }
+      .modal { height: calc(100dvh - 16px); width: calc(100vw - 16px); }
+    }
+
+    @media (max-height: 740px) and (min-width: 701px) {
+      .page { padding: 10px 16px 12px; gap: 8px; }
+      h1 { font-size: 18px; }
+      .banner { font-size: 13px; padding: 8px 14px; }
+      .card { padding: 12px 16px; gap: 4px; }
+      .card h2 { font-size: 22px; }
+      .num { width: 30px; height: 30px; font-size: 16px; }
+      .rule { font-size: 13px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="page">
     <header>
       <div class="brand">Grassfed</div>
       <h1>Setter booking calendars</h1>
     </header>
 
     <div class="banner">
-      <strong>Colin or Matthew first.</strong>
-      Only use the two calendars below to stack a second booking on a time that is already taken on both Colin and Matthew.
+      <strong>Book Matthew first, then Colin.</strong>
+      Use calendars 3 and 4 only when both 1 and 2 are already booked at that time.
     </div>
 
-    <section>
-      <div class="section-head">
-        <h2>Book here first</h2>
-        <p>Priority calendars — always start with Colin or Matthew.</p>
-      </div>
-      <div class="row">
-        <article class="cal priority">
-          <div class="cal-label">
-            <span class="eyebrow">Priority · Book here first</span>
-            <h3>Colin</h3>
-            <p class="event">Grassfed | Farm, Just-Listed, Just Closed</p>
-          </div>
-          <div class="calendly-inline-widget embed" data-url="https://calendly.com/colin-grsfd/demo-grassfed?hide_gdpr_banner=1" style="min-width:320px;height:750px;"></div>
-        </article>
-        <article class="cal priority">
-          <div class="cal-label">
-            <span class="eyebrow">Priority · Book here first</span>
-            <h3>Matthew</h3>
-            <p class="event">Grassfed | Farm, Just-Listed, Just Closed</p>
-          </div>
-          <div class="calendly-inline-widget embed" data-url="https://calendly.com/matthew-grsfd-jtqn/demo-grassfed?hide_gdpr_banner=1" style="min-width:320px;height:750px;"></div>
-        </article>
-      </div>
-    </section>
+    <div class="grid">
+      <button class="card p1" type="button" data-url="https://calendly.com/matthew-grsfd-jtqn/demo-grassfed?hide_gdpr_banner=1" data-title="1 · Matthew" data-sub="Grassfed | Farm, Just-Listed, Just Closed">
+        <div class="top">
+          <span class="num">1</span>
+          <span class="badge">Priority</span>
+        </div>
+        <h2>Matthew</h2>
+        <p class="rule">Book here first.</p>
+        <p class="hint">Click to open available times</p>
+      </button>
 
-    <section>
-      <div class="section-head">
-        <h2>Stack only</h2>
-        <p>Overflow calendars — do not book these on an open Colin or Matthew slot.</p>
-      </div>
-      <div class="row">
-        <article class="cal overflow">
-          <div class="cal-label">
-            <span class="eyebrow">Stack only · Calendar 3 (Triple)</span>
-            <h3>Overflow — Triple</h3>
-            <p class="event">Grassfed | Just Listed/Sold Cold Email</p>
-            <p class="overflow-note">Use only when the time is already booked on BOTH Colin and Matthew.</p>
-          </div>
-          <div class="calendly-inline-widget embed" data-url="https://calendly.com/admin-grassfed/grassfed-just-listed-sold-cold-email?hide_gdpr_banner=1" style="min-width:320px;height:750px;"></div>
-        </article>
-        <article class="cal overflow">
-          <div class="cal-label">
-            <span class="eyebrow">Stack only · Calendar 4 (Quadruple)</span>
-            <h3>Overflow — Quadruple</h3>
-            <p class="event">Grassfed Cold Email: Just Listed/Sold/Closed</p>
-            <p class="overflow-note">Use only when the time is already booked on BOTH Colin and Matthew.</p>
-          </div>
-          <div class="calendly-inline-widget embed" data-url="https://calendly.com/colin-grassfed/grassfed-cold-email-just-listed-sold-closed?hide_gdpr_banner=1" style="min-width:320px;height:750px;"></div>
-        </article>
-      </div>
-    </section>
+      <button class="card p2" type="button" data-url="https://calendly.com/colin-grsfd/demo-grassfed?hide_gdpr_banner=1" data-title="2 · Colin" data-sub="Grassfed | Farm, Just-Listed, Just Closed">
+        <div class="top">
+          <span class="num">2</span>
+          <span class="badge">Priority</span>
+        </div>
+        <h2>Colin</h2>
+        <p class="rule">Book here if Matthew’s slot is taken.</p>
+        <p class="hint">Click to open available times</p>
+      </button>
+
+      <button class="card stack" type="button" data-url="https://calendly.com/admin-grassfed/grassfed-just-listed-sold-cold-email?hide_gdpr_banner=1" data-title="3 · Overflow — Triple" data-sub="Grassfed | Just Listed/Sold Cold Email">
+        <div class="top">
+          <span class="num">3</span>
+          <span class="badge">Stack only</span>
+        </div>
+        <h2>Overflow — Triple</h2>
+        <p class="rule">Use only when 1 and 2 are both booked at that time.</p>
+        <p class="hint">Click to open available times</p>
+      </button>
+
+      <button class="card stack" type="button" data-url="https://calendly.com/colin-grassfed/grassfed-cold-email-just-listed-sold-closed?hide_gdpr_banner=1" data-title="4 · Overflow — Quadruple" data-sub="Grassfed Cold Email: Just Listed/Sold/Closed">
+        <div class="top">
+          <span class="num">4</span>
+          <span class="badge">Stack only</span>
+        </div>
+        <h2>Overflow — Quadruple</h2>
+        <p class="rule">Use only when 1 and 2 are both booked at that time.</p>
+        <p class="hint">Click to open available times</p>
+      </button>
+    </div>
   </div>
-  <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal">
+      <div class="modal-bar">
+        <div>
+          <h2 id="modal-title">Calendar</h2>
+          <p id="modal-sub"></p>
+        </div>
+        <button class="close" type="button" id="close" aria-label="Close calendar">&times;</button>
+      </div>
+      <div id="calendly-embed"></div>
+    </div>
+  </div>
+
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript"></script>
+  <script>
+    (function () {
+      const overlay = document.getElementById("overlay");
+      const embed = document.getElementById("calendly-embed");
+      const title = document.getElementById("modal-title");
+      const sub = document.getElementById("modal-sub");
+      const closeBtn = document.getElementById("close");
+      let lastFocus = null;
+
+      function clearEmbed() {
+        embed.innerHTML = "";
+      }
+
+      function closeModal() {
+        overlay.classList.remove("open");
+        overlay.hidden = true;
+        document.body.classList.remove("modal-open");
+        clearEmbed();
+        if (lastFocus) lastFocus.focus();
+      }
+
+      function openModal(card) {
+        lastFocus = card;
+        title.textContent = card.dataset.title;
+        sub.textContent = card.dataset.sub || "";
+        clearEmbed();
+        overlay.hidden = false;
+        overlay.classList.add("open");
+        document.body.classList.add("modal-open");
+        if (window.Calendly) {
+          window.Calendly.initInlineWidget({
+            url: card.dataset.url,
+            parentElement: embed
+          });
+        }
+        closeBtn.focus();
+      }
+
+      document.querySelectorAll(".card").forEach(function (card) {
+        card.addEventListener("click", function () { openModal(card); });
+      });
+
+      closeBtn.addEventListener("click", closeModal);
+      overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) closeModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && overlay.classList.contains("open")) closeModal();
+      });
+    })();
+  </script>
 </body>
 </html>
